@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Apple Tycoon 2.0</title>
+<style>
+body{margin:0;background:#0b0b0b;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;text-align:center;background:#111;position:sticky;top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:20px}
+.card{background:#1b1b1b;padding:16px;border-radius:16px}
+button{background:#0071e3;color:#fff;border:none;padding:10px 14px;border-radius:10px;cursor:pointer}
+h2{margin:0 0 8px}
+</style>
+</head>
+<body>
+<header>
+<h1>🍎 Apple Tycoon 2.0</h1>
+<div>Dinheiro: R$ <span id="money">1000</span> | Nível: <span id="level">1</span></div>
+</header>
+
+<div class="grid">
+<div class="card">
+<h2>📱 Desenvolver iPhone</h2>
+<p>Custo: R$500</p>
+<button onclick="buy('iphone',500,25)">Desenvolver</button>
+<p>Total: <span id="iphone">0</span></p>
+</div>
+
+<div class="card">
+<h2>👨‍💼 Contratar Engenheiro</h2>
+<p>Custo: R$1000</p>
+<button onclick="hire()">Contratar</button>
+<p>Engenheiros: <span id="eng">0</span></p>
+</div>
+
+<div class="card">
+<h2>🏢 Expandir Empresa</h2>
+<p>Custo: R$5000</p>
+<button onclick="expand()">Expandir</button>
+</div>
+</div>
+
+<script>
+let money=1000, level=1, iphones=0, eng=0;
+function update(){
+money+=eng*10;
+document.getElementById("money").textContent=money;
+document.getElementById("level").textContent=level;
+document.getElementById("iphone").textContent=iphones;
+document.getElementById("eng").textContent=eng;
+localStorage.setItem("appleTycoon",JSON.stringify({money,level,iphones,eng}));
+}
+function buy(n,cost,profit){
+ if(money>=cost){money-=cost;iphones++;money+=profit;}
+ update();
+}
+function hire(){if(money>=1000){money-=1000;eng++;}update();}
+function expand(){if(money>=5000){money-=5000;level++;alert("Empresa expandida!");}update();}
+let s=localStorage.getItem("appleTycoon");
+if(s){Object.assign(window,JSON.parse(s)); money=JSON.parse(s).money; level=JSON.parse(s).level; iphones=JSON.parse(s).iphones; eng=JSON.parse(s).eng;}
+setInterval(update,1000);update();
+</script>
+</body>
+</html>
